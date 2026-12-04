@@ -1,0 +1,30 @@
+# Runs on every pull request: a chapter that breaks the site cannot be merged.
+name: Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true # images are stored with Git LFS (see .gitattributes)
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check chapters and types
+        run: pnpm check
+      - name: Build
+        run: pnpm build

@@ -1,0 +1,17 @@
+{
+  "title": "Aperiodic Brain - Pratical Guide",
+  "description": "Explore neural aperiodic activity, 1/f dynamics, and spectral analysis through interactive lessons, scientific visualizations, and hands-on experiments.",
+  "robots": {
+    "index": false
+  },
+  "icons": {
+    "icon": "/.figma/make/favicon.png"
+  },
+  "openGraph": {
+    "image": "/.figma/make/social-image.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

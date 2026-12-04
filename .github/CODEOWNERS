@@ -1,0 +1,9 @@
+# Who reviews what. Replace the handles with real GitHub usernames, then uncomment.
+# The last matching line wins.
+#
+# Site structure, design and shared components — maintainers only
+# *                                   @org/maintainers
+#
+# One line per chapter — the author is asked to review changes to their chapter
+# /src/chapters/04-sinusoids/         @author-handle
+# /src/chapters/09-exponent-offset-knee/ @author-handle

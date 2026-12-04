@@ -1,0 +1,69 @@
+{/*
+  Chapter template — copy this folder, rename it, then edit.
+  Everything in this file is Markdown, plus a few components (written like <Section>).
+  Components are already available; there is nothing to import except `refList`.
+  Full guide: CONTRIBUTING.md
+*/}
+
+import { refList } from '@/components/ChapterAtoms'
+
+{/* References used in this chapter, in citation order. Keys are listed in `bib` in src/components/ChapterAtoms.tsx. */}
+export const refs = refList('donoghue', 'he')
+
+<Section n={1} kicker="Intuition">
+
+A paragraph of plain Markdown. Use *emphasis* for terms being defined and **bold** sparingly.
+Cite a source with a reference marker.<Ref n={1} />
+
+A second paragraph. Links to other pages of the site start with a slash, like [chapter 09](/chapters/09).
+
+<Aside>Margin notes sit next to the paragraphs just before them.</Aside>
+
+<Figure caption="fig. NN.1">
+  <MiniViz k="waveform" />
+</Figure>
+
+### A sub-heading
+
+- Bullet lists work
+- like this
+
+</Section>
+
+<Section n={2} kicker="Interaction">
+
+Interactive figures from `src/components/figures.tsx` can be placed in a full-width row.
+
+<Wide>
+  <SineComposer />
+</Wide>
+
+<Equation label="Power law" caption="Power falls with frequency.">P(f) ∝ 1 / f<sup>χ</sup></Equation>
+
+</Section>
+
+<Section n={3} kicker="Check">
+
+Last section text.<Ref n={2} />
+
+</Section>
+
+<Review
+  items={[
+    { k: 'Signal', text: 'what the first key idea is.', viz: 'waveform' },
+    { k: 'Spectrum', text: 'what the second key idea is.', viz: 'psd' },
+  ]}
+/>
+
+<Quiz>
+  <Choice
+    n="01"
+    q="A question?"
+    options={['Answer A', 'Answer B', 'Answer C']}
+    correct={0}
+    explain="Why A is right."
+    viz="waveform"
+  />
+</Quiz>
+
+<References />

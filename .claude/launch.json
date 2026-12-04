@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pages-preview",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "BASE_PATH=/aperiodic-brain/ pnpm preview --port 4317 --strictPort"
+      ],
+      "port": 4317
+    }
+  ]
+}

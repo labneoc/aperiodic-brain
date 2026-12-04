@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@700&family=Montserrat:wght@400&family=Public+Sans:wght@300..600&family=Questrial&family=Roboto+Slab:wght@100..900&display=swap');
+@import 'tailwindcss';
+
+/*
+  Aperiodic Brain — design tokens
+  Ink-on-paper system derived from the NEXUS identity (monochrome #1e1e1e).
+  Semantic colours are muted "inks" and are always paired with a line style
+  so meaning never depends on colour alone:
+    full spectrum   ink      solid 1.6px
+    aperiodic       iron     dashed
+    periodic        oxide    solid + hatch fill
+    signal (time)   graphite thin
+    parameter       ochre    highlight only
+    reference (A)   ghost    dotted
+*/
+@theme {
+  --color-paper: #fffefa;
+  --color-paper-2: #f6f5f1;
+  --color-hover: #f0eee8;
+  --color-rule: #dedbd4;
+  --color-rule-soft: #ebe8e1;
+  --color-ink: #1e1e1e;
+  --color-ink-2: #686660;
+  --color-ink-3: #8d8a83;
+
+  --color-signal: #4a4844;
+  --color-full: #1e1e1e;
+  --color-aperiodic: #34536e;
+  --color-periodic: #a0472a;
+  --color-param: #8a6a1f;
+  --color-ghost: #9a968e;
+
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Century Gothic', 'CenturyGothic', 'Questrial', 'Avant Garde', ui-sans-serif, sans-serif;
+  --font-serif: 'Roboto Slab', 'Iowan Old Style', Georgia, serif;
+  --font-montserrat: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-microsoft: 'Microsoft Sans Serif', Arial, sans-serif;
+  /* numbers use the reading sans with tabular figures */
+  --font-mono: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-signal: cubic-bezier(0.22, 0.61, 0.24, 1);
+}
+
+/* Appearance extends the existing ink/paper tokens; figures retain semantic inks. */
+:root {
+  --reading-size: 17px;
+  --reading-panel-width: 19rem;
+  --reading-shadow: 0 12px 40px -16px rgb(0 0 0 / 25%);
+  --swatch-white: #fffefa;
+  --swatch-black: #171819;
+  --swatch-blue: #152330;
+  --swatch-yellow: #f6edce;
+}
+
+html[data-palette='yellow'] {
+  --color-paper: var(--swatch-yellow);
+  --color-paper-2: #eee3bf;
+  --color-hover: #e9dcb1;
+  --color-rule: #d3c6a0;
+  --color-rule-soft: #e4d8b5;
+  --color-ink: #302b20;
+  --color-ink-2: #665b43;
+  --color-ink-3: #7b6e54;
+}
+
+html:is([data-palette='black'], [data-palette='blue']) {
+  color-scheme: dark;
+  --color-paper: var(--swatch-black);
+  --color-paper-2: #202224;
+  --color-hover: #2c2e30;
+  --color-rule: #414345;
+  --color-rule-soft: #303335;
+  --color-ink: #f7f6f2;
+  --color-ink-2: #c1bfb8;
+  --color-ink-3: #a19f98;
+  --color-signal: #d0cec8;
+  --color-full: #f7f6f2;
+  --color-aperiodic: #93bad9;
+  --color-periodic: #e99b7e;
+  --color-param: #d8bc73;
+  --color-ghost: #aaa79f;
+}
+
+html[data-palette='blue'] {
+  --color-paper: var(--swatch-blue);
+  --color-paper-2: #1c2d3c;
+  --color-hover: #263a4b;
+  --color-rule: #415362;
+  --color-rule-soft: #2d404f;
+}
+
+html:not([data-palette='black']):not([data-palette='blue']) { color-scheme: light; }
+html:is([data-palette='black'], [data-palette='blue']) img {
+  filter: grayscale(1) invert(1) brightness(1.35);
+  mix-blend-mode: screen;
+}
+/* Invert only the rendered canvas, never its sampling source or pointer geometry. */
+html:is([data-palette='black'], [data-palette='blue']) .hero-signal {
+  filter: invert(1) hue-rotate(180deg);
+}
+::selection {
+  background: var(--color-rule);
+  color: var(--color-ink);
+}
+
+/* Independent paper finish: multiply on light paper, a fine illuminated grain at night. */
+html[data-reading-paper='true'] .chapter-page {
+  background-color: color-mix(in srgb, var(--color-paper) 97%, var(--color-param));
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888888' opacity='.085' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+/* Pale grain and elongated fibres catch light on dark paper instead of muddying it. */
+html[data-reading-paper='true']:is([data-palette='black'], [data-palette='blue']) .chapter-page {
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .18 0 0 0 0'/%3E%3C/filter%3E%3Cfilter id='fibres'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .42' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .06 0 0 0 0'/%3E%3C/filter%3E%3Cpath d='M0 0h220v220H0z' filter='url(%23grain)'/%3E%3Cpath d='M0 0h220v220H0z' filter='url(%23fibres)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  background-repeat: repeat;
+  background-blend-mode: screen;
+}
+.chapter-page { padding-bottom: 1px; }
+.chapter-page .prose-sci :is(p, li),
+.chapter-page p:not(.label):not(.num):not(:has(.label)),
+.chapter-page ol > li > span:last-child {
+  font-size: var(--reading-size);
+}
+.chapter-page .prose-sci { max-width: 76ch; }
+
+.quiet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: .375rem .625rem;
+  border-radius: 999px;
+  font-size: .8125rem;
+  color: var(--color-ink-2);
+  transition: background 180ms, color 180ms;
+}
+.quiet-button:hover { background: var(--color-hover); color: var(--color-ink); }
+.quiet-button:disabled { opacity: .3; cursor: default; }
+.reading-settings { position: relative; }
+.reading-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .75rem);
+  width: min(var(--reading-panel-width), calc(100vw - 2.5rem));
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-rule);
+  border-radius: .75rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--reading-shadow);
+}
+.reading-group { border-top: 1px solid var(--color-rule-soft); margin-top: .75rem; padding-top: 1rem; }
+.reading-label { display: block; font-size: .8125rem; color: var(--color-ink); }
+.reading-hint { display: block; margin-top: .25rem; font-size: .6875rem; color: var(--color-ink-2); }
+.reading-swatches { display: flex; justify-content: space-between; gap: .75rem; margin: .875rem 0 .5rem; }
+.reading-swatch { width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-rule); font-family: var(--font-serif); }
+.reading-swatch[aria-pressed='true'] { outline: 1px solid var(--color-ink); outline-offset: 3px; }
+.swatch-white, .swatch-white:hover { background: var(--swatch-white); color: var(--swatch-black); }
+.swatch-black, .swatch-black:hover { background: var(--swatch-black); color: var(--swatch-white); }
+.swatch-blue, .swatch-blue:hover { background: var(--swatch-blue); color: var(--swatch-white); }
+.swatch-yellow, .swatch-yellow:hover { background: var(--swatch-yellow); color: var(--swatch-black); }
+.paper-toggle { border: 1px solid var(--color-rule); min-width: 3rem; }
+.paper-toggle[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+.reading-size-control { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .75rem; }
+.reading-sample { font-size: var(--reading-size); text-align: center; }
+.reading-reset { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 30rem) {
+  .reading-panel { position: fixed; top: 4rem; right: 1.25rem; }
+  .site-identity > img, .site-identity > span:first-of-type { display: none; }
+  .site-identity > span:last-child { font-size: .6875rem; letter-spacing: .08em; }
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-rule);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Chapter content leads; the rightmost columns remain available for notes. */
+  .chapter-page .max-w-\[1440px\] {
+    max-width: 100rem;
+  }
+
+  @media (min-width: 80rem) {
+    .chapter-page .max-w-\[1440px\] {
+      padding-left: 6rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .chapter-page .md\:col-span-6.md\:col-start-4 {
+      grid-column: 1 / span 9;
+    }
+
+    .chapter-page .md\:col-span-2.md\:col-start-10 {
+      grid-column: 10 / span 3;
+    }
+
+    .chapter-page .md\:col-span-8.md\:col-start-5 {
+      grid-column: 1 / span 9;
+      grid-row: 1;
+    }
+
+    .chapter-page :is(#review, #quiz, section[aria-labelledby="refs"]) .md\:col-span-3 {
+      grid-column: 10 / span 3;
+      grid-row: 1;
+    }
+  }
+
+@layer components {
+  /* Technical label: Century Gothic caps, echoing the NEXUS tagline */
+  .label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--color-ink-2);
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-sci p {
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--color-ink);
+  }
+  .prose-sci p + p {
+    margin-top: 1.1em;
+  }
+  .prose-sci em {
+    font-family: var(--font-serif);
+    font-size: 1.08em;
+  }
+  /* no italics anywhere in the system */
+  em,
+  i,
+  cite,
+  var,
+  dfn {
+    font-style: normal;
+  }
+  .glass {
+    background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border: 1px solid var(--color-rule);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 30px -18px rgba(30, 30, 30, 0.25);
+  }
+  .link-quiet {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 280ms var(--ease-signal);
+  }
+  .link-quiet:hover,
+  .link-quiet:focus-visible {
+    background-size: 100% 1px;
+  }
+  .rule {
+    height: 1px;
+    background: var(--color-rule);
+  }
+}
+
+/* Focus state: when a key interaction is active, secondary UI recedes */
+html[data-focus='on'] .recede {
+  opacity: 0.28;
+  transition: opacity 300ms var(--ease-signal);
+}
+.recede {
+  transition: opacity 300ms var(--ease-signal);
+}
+
+/* Minimal technical range input */
+.param-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.param-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--color-ink-3);
+}
+.param-range::-moz-range-track {
+  height: 1px;
+  background: var(--color-ink-3);
+}
+.param-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  transition: transform 180ms var(--ease-signal), background 180ms;
+}
+.param-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+}
+.param-range:active::-webkit-slider-thumb,
+.param-range:focus-visible::-webkit-slider-thumb {
+  background: var(--color-ink);
+  transform: scale(1.25);
+}
+.param-range:focus-visible {
+  outline: none;
+}
+.param-range:focus-visible::-webkit-slider-runnable-track {
+  background: var(--color-ink);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-in {
+  animation: fade-up 420ms var(--ease-signal) both;
+}
+.draw {
+  stroke-dasharray: var(--len, 600);
+  animation: draw 900ms var(--ease-signal) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* opacity only: a transform here would trap position:fixed descendants */
+.page-in {
+  animation: page-in 380ms var(--ease-signal) both;
+}
