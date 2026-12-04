@@ -3,7 +3,7 @@ import MiniViz, { type MiniKey } from './MiniViz'
 import { Cite, Motif, MotifRule, type Ref } from './ui'
 import { Link } from '@/lib/router'
 
-/* Shared editorial atoms for every chapter. Chapter 09 is the reference implementation. */
+/* Shared editorial atoms for every chapter. Shared by MDX and custom chapters. */
 
 export function SectionHead({ id, num, title, kicker }: { id: string; num: string; title: string; kicker: string }) {
   return (

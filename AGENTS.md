@@ -42,7 +42,7 @@ This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin con
 
 ## Chapters and GitHub hosting
 
-- Chapters live in `src/chapters/NN-slug/` (`meta.ts` + `index.mdx` or `index.tsx`) and are auto-discovered by `src/data/chapters.ts` and `src/pages/ChapterPage.tsx`. Do not hard-code chapter routes or lists.
+- Chapters live in `src/chapters/NN-slug/` (`meta.ts` + `index.mdx` or `index.tsx`) and are auto-discovered by `src/data/chapters.ts` and `src/pages/ChapterPage.tsx`. Do not hard-code chapter routes or lists. Only chapters with `published: true` in `meta.ts` can be opened; the rest show as "coming soon".
 - MDX chapters render through `src/components/MdxChapter.tsx`; see `CONTRIBUTING.md`.
 - Public asset URLs must be prefixed with `import.meta.env.BASE_URL` (the GitHub Pages build sets `BASE_PATH`).
 - `.github/workflows/ci.yml` checks pull requests; `.github/workflows/deploy.yml` publishes `main` to GitHub Pages.

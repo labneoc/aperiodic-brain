@@ -11,4 +11,5 @@ export default defineChapter({
   summary: 'A two-sentence introduction shown under the chapter title.',
   readTime: '≈ 15 min · 1 interaction',
   authors: ['Your Name'],
+  published: false, // set to true when the chapter is ready for readers
 })

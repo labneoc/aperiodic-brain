@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@/lib/router'
 import { chapters, parts, type Chapter } from '@/data/chapters'
 import { concepts } from '@/data/atlas'
@@ -185,8 +185,8 @@ export function ChapterPathway({ heading = true }: { heading?: boolean }) {
                   .filter((c) => c.part === p.n)
                   .map((c) => (
                     <li key={c.id}>
-                      <Link
-                        to={`/chapters/${c.id}`}
+                      <PathwayRow
+                        chapter={c}
                         onMouseEnter={() => setActive(c)}
                         onMouseLeave={() => setActive(null)}
                         onFocus={() => setActive(c)}
@@ -197,7 +197,7 @@ export function ChapterPathway({ heading = true }: { heading?: boolean }) {
                         <span>
                           <span className="block text-[17px] leading-snug text-ink transition-transform duration-300 group-hover:translate-x-1">
                             {c.title}
-                            {c.id === '09' && <span className="label ml-3 !text-[9px] !text-param">prototype</span>}
+                            {!c.published && <span className="label ml-3 !text-[9px] !text-ink-3">coming soon</span>}
                           </span>
                           <span
                             className={`block overflow-hidden text-[13.5px] text-ink-2 transition-all duration-300 md:max-h-0 md:opacity-0 md:group-hover:mt-1 md:group-hover:max-h-12 md:group-hover:opacity-100 md:group-focus-visible:max-h-12 md:group-focus-visible:opacity-100`}
@@ -205,8 +205,10 @@ export function ChapterPathway({ heading = true }: { heading?: boolean }) {
                             {c.micro}
                           </span>
                         </span>
-                        <span className="self-center text-ink-3 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">{Icon.arrow()}</span>
-                      </Link>
+                        {c.published && (
+                          <span className="self-center text-ink-3 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">{Icon.arrow()}</span>
+                        )}
+                      </PathwayRow>
                     </li>
                   ))}
               </ol>
@@ -227,5 +229,32 @@ export function ChapterPathway({ heading = true }: { heading?: boolean }) {
         </div>
       </div>
     </section>
+  )
+}
+
+/** A pathway row: a link for published chapters, plain (not clickable) for "coming soon" ones. */
+function PathwayRow({
+  chapter,
+  children,
+  ...rest
+}: {
+  chapter: Chapter
+  children: ReactNode
+  className: string
+  onMouseEnter: () => void
+  onMouseLeave: () => void
+  onFocus: () => void
+  onBlur: () => void
+}) {
+  if (chapter.published)
+    return (
+      <Link to={`/chapters/${chapter.id}`} {...rest}>
+        {children}
+      </Link>
+    )
+  return (
+    <div {...rest}>
+      {children}
+    </div>
   )
 }

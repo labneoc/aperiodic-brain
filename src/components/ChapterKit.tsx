@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Chapter } from '@/data/chapters'
-import { chapters, chapterTotal, parts } from '@/data/chapters'
+import { chapterTotal, parts, publishedChapters } from '@/data/chapters'
 import { Link } from '@/lib/router'
 import { Icon } from './ui'
 
@@ -178,8 +178,9 @@ export function ChapterOpening({ chapter, summary, readTime }: { chapter: Chapte
 }
 
 export function PrevNext({ chapter }: { chapter: Chapter }) {
-  const prev = chapters.find((c) => c.n === chapter.n - 1)
-  const next = chapters.find((c) => c.n === chapter.n + 1)
+  // Only link to chapters that are open; "coming soon" chapters are skipped.
+  const prev = [...publishedChapters].reverse().find((c) => c.n < chapter.n)
+  const next = publishedChapters.find((c) => c.n > chapter.n)
   return (
     <nav aria-label="Chapter navigation" className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10">
       <div className="rule" />

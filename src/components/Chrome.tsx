@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useRouter } from '@/lib/router'
 import { Icon, Motif } from './ui'
-import { chapters } from '@/data/chapters'
+import { publishedChapters } from '@/data/chapters'
 import { concepts } from '@/data/atlas'
 import { ReadingSettings, ThemeToggle } from './Appearance'
 
@@ -156,9 +156,9 @@ type Result = { kind: string; title: string; sub: string; to: string }
 
 const index: Result[] = [
   ...concepts.map((c) => ({ kind: 'Concept', title: c.en, sub: c.term, to: `/atlas/${c.id}` })),
-  ...chapters.map((c) => ({ kind: `Chapter ${c.id}`, title: c.title, sub: c.micro, to: `/chapters/${c.id}` })),
-  ...chapters.flatMap((c) =>
-    c.sections.map((s, i) => ({ kind: `Chapter ${c.id} · ${c.n}.${i + 1}`, title: s, sub: c.title, to: c.id === '09' ? `/chapters/09#s${i + 1}` : `/chapters/${c.id}` })),
+  ...publishedChapters.map((c) => ({ kind: `Chapter ${c.id}`, title: c.title, sub: c.micro, to: `/chapters/${c.id}` })),
+  ...publishedChapters.flatMap((c) =>
+    c.sections.map((s, i) => ({ kind: `Chapter ${c.id} · ${c.n}.${i + 1}`, title: s, sub: c.title, to: `/chapters/${c.id}#s${i + 1}` })),
   ),
   { kind: 'Tool', title: 'Aperiodic Spectrum Explorer', sub: 'Manipulate exponent, offset, knee and peaks', to: '/explorer' },
 ]

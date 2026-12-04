@@ -167,10 +167,18 @@ function ConceptDetail({ c, onBack }: { c: Concept; onBack: () => void }) {
             const ch = chapterById(id)!
             return (
               <li key={id}>
-                <Link to={`/chapters/${id}`} className="group flex items-baseline gap-4 text-[15px]">
-                  <span className="num text-[12px] text-ink-3">Chapter {id}</span>
-                  <span className="link-quiet">{ch.title}</span>
-                </Link>
+                {ch.published ? (
+                  <Link to={`/chapters/${id}`} className="group flex items-baseline gap-4 text-[15px]">
+                    <span className="num text-[12px] text-ink-3">Chapter {id}</span>
+                    <span className="link-quiet">{ch.title}</span>
+                  </Link>
+                ) : (
+                  <span className="flex items-baseline gap-4 text-[15px]">
+                    <span className="num text-[12px] text-ink-3">Chapter {id}</span>
+                    <span className="text-ink-2">{ch.title}</span>
+                    <span className="label !text-[9px] !text-ink-3">coming soon</span>
+                  </span>
+                )}
               </li>
             )
           })}

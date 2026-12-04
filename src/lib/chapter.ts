@@ -6,8 +6,9 @@
  * The folder contains:
  *   meta.ts      – required. `export default defineChapter({ ... })`
  *   index.mdx    – optional. Chapter text written in MDX (recommended).
- *   index.tsx    – optional. A fully custom React page (advanced; see chapter 09).
+ *   index.tsx    – optional. A fully custom React page (advanced).
  * With neither index file the chapter shows the "in preparation" page.
+ * A chapter is only reachable once its meta.ts sets `published: true`; otherwise it is "coming soon".
  */
 
 export type VizKey =
@@ -43,6 +44,11 @@ export type ChapterMeta = {
   readTime?: string
   /** Who wrote / maintains the chapter (not displayed; for contributors). */
   authors?: string[]
+  /**
+   * Make the chapter readable on the site. Until then it is listed as "coming soon":
+   * it cannot be opened, is left out of search, and its URL redirects to the chapter list.
+   */
+  published?: boolean
 }
 
 export type Chapter = ChapterMeta & {
@@ -52,6 +58,7 @@ export type Chapter = ChapterMeta & {
   id: string
   /** Folder name inside src/chapters/. */
   folder: string
+  published: boolean
 }
 
 /** Identity helper that gives chapter authors autocompletion and type checking in meta.ts. */

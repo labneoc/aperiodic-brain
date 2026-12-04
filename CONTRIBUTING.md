@@ -12,9 +12,9 @@ src/chapters/
 ├── 04-sinusoids/
 │   ├── meta.ts
 │   └── index.mdx               ← the chapter text
-└── 09-exponent-offset-knee/
+└── 10-periodic-vs-aperiodic/
     ├── meta.ts
-    └── index.tsx               ← fully custom React page (reference chapter)
+    └── index.tsx               ← or a fully custom React page (advanced)
 ```
 
 ## 1. Set up (once)
@@ -71,15 +71,26 @@ export default defineChapter({
   summary: 'Longer introduction under the title.',           // optional
   readTime: '≈ 20 min · 2 interactions',                     // optional
   authors: ['Ana Silva'],                                     // optional, not displayed
+  published: false,              // true = readers can open it; false = "coming soon"
 })
 ```
+
+### Coming soon vs. published
+
+Chapters are **coming soon** until their `meta.ts` says `published: true`. A coming-soon
+chapter is listed on the home page and the chapter list with a "coming soon" label. It
+can't be opened, it's left out of search, and its URL sends readers back to the chapter list.
+
+You can still read your draft while you write: temporarily set `published: true` locally,
+or keep it `false` in your pull request until the chapter is ready. A maintainer flips it to
+`true` when the chapter goes live.
 
 Your editor flags a missing or misspelled field, and so does `pnpm check`.
 
 ## 5. Write `index.mdx`
 
 MDX is Markdown that can also hold components. Write normal paragraphs, `*emphasis*`,
-`**bold**`, `### sub-headings`, lists and `[links](/chapters/09)`. Put the chapter
+`**bold**`, `### sub-headings`, lists and `[links](/atlas)`. Put the chapter
 inside `<Section>` blocks:
 
 ```mdx
@@ -143,7 +154,7 @@ pull request.
   `import PhaseDial from './PhaseDial'`. Reuse the existing classes and colour tokens.
   The site's look comes from `src/index.css` and the shared components, so don't add
   new colours, fonts or global CSS.
-- **A fully hand-built page:** write `index.tsx` instead of `index.mdx`, like chapter 09.
+- **A fully hand-built page:** write `index.tsx` instead of `index.mdx`. It must default-export a React component.
 
 ## 6. Check and send
 

@@ -22,4 +22,4 @@ cpSync(join(root, '_template'), dest, { recursive: true })
 console.log(`Created src/chapters/${id}-${slug}/
   1. Edit meta.ts (title, part, sections…)
   2. Write index.mdx
-  3. pnpm dev  →  http://localhost:8443/#/chapters/${id}`)
+  3. Set published: true in meta.ts to preview it, then pnpm dev  →  http://localhost:8443/#/chapters/${id}`)

@@ -20,7 +20,7 @@ export const chapters: Chapter[] = Object.entries(metas)
     const segs = file.split('/')
     const folder = segs[segs.length - 2]
     const id = folder.slice(0, 2)
-    return { ...mod.default, n: Number(id), id, folder }
+    return { ...mod.default, n: Number(id), id, folder, published: mod.default.published === true }
   })
   .sort((a, b) => a.n - b.n)
 
@@ -28,3 +28,6 @@ export const chapters: Chapter[] = Object.entries(metas)
 export const chapterTotal = String(chapters.length).padStart(2, '0')
 
 export const chapterById = (id: string) => chapters.find((c) => c.id === id)
+
+/** Chapters readers can open (meta.ts has `published: true`). The rest are shown as "coming soon". */
+export const publishedChapters = chapters.filter((c) => c.published)

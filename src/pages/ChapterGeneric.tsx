@@ -37,11 +37,7 @@ export function ChapterGeneric({ id }: { id: string }) {
         <div className="grid grid-cols-12 gap-x-6 pt-16">
           <div className="col-span-12 md:col-span-9">
             <p className="border-l border-rule pl-4 text-[14.5px] leading-relaxed text-ink-2">
-              This chapter is being written.{' '}
-              <Link to="/chapters/09" className="text-ink underline decoration-rule underline-offset-4 hover:decoration-ink">
-                Chapter 09 — Exponent, Offset and Knee
-              </Link>{' '}
-              is the reference prototype for the editorial approach used throughout the chapters.
+              This chapter is being written.
             </p>
             {related.length > 0 && (
               <div className="mt-12">
